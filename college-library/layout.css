@@ -1,0 +1,684 @@
+/*
+   ألوان من شعار كلية الغد
+ */
+
+:root {
+    --brand-blue: #245a9c;
+    --brand-blue-dark: #193f70;
+    --brand-green: #528a45;
+
+    --blue-soft: #edf4fc;
+    --green-soft: #eef6eb;
+
+    --surface: #ffffff;
+    --page-background: #f5f8fb;
+    --line-color: #dce5ec;
+
+    --main-text: #23374a;
+    --secondary-text: #647587;
+
+    /* تحديث المتغيرات المستخدمة في التنسيق القديم */
+    --brown: var(--brand-blue);
+    --dark-brown: var(--brand-blue-dark);
+    --gold: var(--brand-green);
+    --cream: var(--page-background);
+    --border: var(--line-color);
+    --text: var(--main-text);
+    --muted: var(--secondary-text);
+}
+
+body {
+    color: var(--main-text);
+    background: var(--page-background);
+    background-image: none;
+}
+
+body.library-layout {
+    padding-right: 250px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* 
+   الشريط العلوي والشعار
+ */
+
+.header {
+    background: white;
+    color: var(--main-text);
+    border-bottom: 1px solid var(--line-color);
+    box-shadow: 0 3px 14px #193f7008;
+}
+
+.library-layout .header-content {
+    max-width: none;
+    min-height: 76px;
+    padding: 10px 26px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 18px;
+}
+
+.library-layout .brand {
+    display: flex;
+    align-items: center;
+    direction: ltr;
+    gap: 13px;
+}
+
+/* إزالة اسم مكتبة الغد بجانب الشعار في جميع الصفحات */
+.header .brand h1 {
+    display: none;
+}
+
+.library-layout .brand > div:last-child {
+    direction: rtl;
+    text-align: right;
+}
+
+.header .brand p {
+    margin: 0;
+    color: var(--brand-blue-dark);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.library-layout .logo-box {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: white;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.library-layout main {
+    min-width: 0;
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+/* التنقل القائمة الجانبية */
+.library-layout .header .tabs {
+    display: none;
+}
+
+/* إزالة الشريط السفلي من كل الصفحات */
+body > footer {
+    display: none !important;
+}
+
+/* ========================================
+   القائمة الجانبية
+======================================== */
+
+.library-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+
+    width: 250px;
+    padding: 24px 16px;
+    overflow-y: auto;
+
+    background: var(--brand-blue-dark);
+    color: white;
+    border-left: 1px solid #ffffff18;
+}
+
+.sidebar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 10px 20px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid #ffffff25;
+}
+
+.sidebar-heading h2 {
+    margin: 0;
+    color: white;
+    font-size: 20px;
+}
+
+.library-sidebar nav {
+    display: grid;
+    gap: 10px;
+}
+
+.library-sidebar nav a {
+    display: block;
+    padding: 13px 15px;
+    border-radius: 12px;
+
+    color: #edf4fc;
+    text-align: right;
+
+    transition: background-color 0.2s;
+}
+
+.library-sidebar nav a:hover {
+    background: #ffffff14;
+}
+
+.library-sidebar nav a[aria-current="page"] {
+    color: white;
+    background: #427638;
+    box-shadow: 0 4px 14px #00000012;
+}
+
+/* أزرار قائمة الجوال */
+.menu-toggle,
+.sidebar-close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--line-color);
+    border-radius: 10px;
+
+    background: white;
+    color: var(--brand-blue);
+    font-size: 25px;
+}
+
+.sidebar-close {
+    color: white;
+    border-color: #ffffff55;
+    background: transparent;
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+
+    border: none;
+    background: #122b4699;
+}
+
+body.library-menu-open {
+    overflow: hidden;
+}
+
+/* ========================================
+   الصفحة الرئيسية والإعلانات
+======================================== */
+
+.library-welcome {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: stretch;
+    column-gap: 26px;
+    row-gap: 24px;
+}
+
+/*
+   عنوان الإعلان مستقل خارج المربع.
+   البطاقة اليسرى تبدأ بمحاذاة مربع الإعلان الأبيض.
+*/
+.announcements-section {
+    display: grid;
+    grid-template-rows: 40px 1fr;
+    gap: 20px;
+    min-width: 0;
+}
+
+.announcements-heading {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+
+    margin: 0;
+    padding: 7px 18px;
+
+    border: 1px solid #cbdfe9;
+    border-radius: 24px;
+
+    background: var(--blue-soft);
+    color: var(--brand-blue);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.announcement-panel {
+    min-height: 330px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+
+    border: 1px solid var(--line-color);
+    border-top: 4px solid var(--brand-green);
+    background: white;
+
+    text-align: center;
+}
+
+.announcement-panel h3 {
+    margin: 0 0 18px;
+    color: var(--brand-blue-dark);
+    font-size: 23px;
+}
+
+.announcement-image {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    margin: 12px auto;
+
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+#announcement-body {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 2;
+}
+
+.library-entry {
+    margin-top: 60px;
+    min-width: 0;
+    min-height: 330px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.entry-description {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.library-entry .primary-button {
+    margin-top: 26px;
+    max-width: 290px;
+}
+
+/* ========================================
+   اختيار نوع المستخدم
+======================================== */
+
+.role-panel > h2 {
+    margin: 20px 0 28px;
+    color: var(--brand-blue-dark);
+    text-align: center;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.role-card {
+    display: block;
+    padding: 30px 22px;
+
+    border: 1px solid var(--line-color);
+    border-radius: 18px;
+
+    background: #f8fbfd;
+    text-align: center;
+
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.role-card:hover {
+    border-color: var(--brand-green);
+    background: var(--green-soft);
+}
+
+.role-card h3 {
+    margin: 0 0 14px;
+    color: var(--brand-blue-dark);
+    font-size: 23px;
+}
+
+.role-card p {
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.role-card span {
+    display: inline-block;
+    margin-top: 15px;
+    color: #356b2c;
+    font-weight: bold;
+}
+
+/* ========================================
+   تحديث ألوان المكونات الحالية
+======================================== */
+
+.panel,
+.record-card,
+.book-card,
+.stat-card,
+.category-card {
+    border-color: var(--line-color);
+    background: white;
+    box-shadow: 0 6px 22px #193f7008;
+}
+
+.student-panel {
+    border-top-color: var(--brand-green);
+}
+
+.badge {
+    color: #356b2c;
+    background: var(--green-soft);
+    border-color: #cfe2c8;
+}
+
+.primary-button {
+    color: white;
+    background: var(--brand-blue);
+    box-shadow: 0 5px 15px #245a9c20;
+}
+
+.primary-button:hover {
+    background: var(--brand-blue-dark);
+    filter: none;
+}
+
+.text-link,
+.back-button,
+.record-number {
+    color: var(--brand-blue);
+}
+
+.intro h2,
+.dashboard-header h2,
+.gallery-heading h2,
+.section-heading h2 {
+    color: var(--brand-blue-dark);
+}
+
+.muted,
+.intro p,
+.modal-content p,
+.stat-card span,
+.book-count span {
+    color: var(--secondary-text);
+}
+
+input,
+textarea,
+select {
+    border-color: #cbd8e3;
+    background: #fbfdff;
+    color: var(--main-text);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--brand-blue);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.category-card:focus-visible {
+    outline: 3px solid #80b4dd;
+    outline-offset: 3px;
+}
+
+.signature-box {
+    border-color: #9eb6cc;
+}
+
+.signature-placeholder {
+    color: var(--secondary-text);
+}
+
+.record-card {
+    border-right-color: var(--brand-green);
+}
+
+.record-needs {
+    background: var(--blue-soft);
+}
+
+.record-date {
+    color: var(--brand-blue-dark);
+    background: var(--blue-soft);
+}
+
+.record-card .signature-image {
+    border-color: var(--line-color);
+}
+
+.books-hero {
+    background: linear-gradient(
+        120deg,
+        var(--brand-blue-dark),
+        var(--brand-blue)
+    );
+    color: white;
+}
+
+.books-hero h2 {
+    color: white;
+}
+
+.books-hero p {
+    color: #e1edf7;
+}
+
+.books-hero .badge {
+    color: var(--brand-blue-dark);
+    background: white;
+    border-color: white;
+}
+
+.hero-book {
+    background: #427638;
+    color: white;
+    border-color: #bfd6b6;
+    outline-color: #bfd6b6;
+    box-shadow:
+        -8px 6px 0 #e1e9df,
+        -16px 12px 20px #00000025;
+}
+
+.stat-card strong {
+    color: var(--brand-blue);
+}
+
+.eyebrow,
+.category-count,
+.book-category {
+    color: #427638;
+}
+
+.category-icon {
+    color: var(--brand-blue);
+    background: var(--blue-soft);
+}
+
+.category-card:hover {
+    border-color: var(--brand-green);
+    box-shadow: 0 10px 24px #245a9c12;
+}
+
+.book-stage {
+    background: #f0f5f9;
+}
+
+.book-photo {
+    box-shadow: -4px 4px 0 #dbe5ed, -8px 8px 12px #193f7012;
+}
+
+.book-count strong {
+    background: var(--green-soft);
+    color: #356b2c;
+}
+
+.book-count {
+    border-top-color: var(--line-color);
+}
+
+.modal {
+    background: #122b4699;
+}
+
+.modal-content {
+    box-shadow: 0 20px 60px #122b4630;
+}
+
+/* أزرار الحذف تبقى حمراء لتوضيح وظيفتها */
+.danger-button {
+    color: #a33232;
+    border-color: #efc7c7;
+    background: #fff7f7;
+}
+
+/* ========================================
+   الشاشات المتوسطة
+======================================== */
+
+@media (min-width: 901px) and (max-width: 1250px) {
+    .library-layout .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .library-welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .library-entry {
+        margin-top: 0;
+        min-height: 230px;
+    }
+}
+
+/* ========================================
+   الجوال والأجهزة الصغيرة
+======================================== */
+
+@media (max-width: 900px) {
+    body.library-layout {
+        padding-right: 0;
+    }
+
+    .library-layout .header-content {
+        min-height: 70px;
+        padding: 10px 14px;
+
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .library-layout .brand {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .header .brand p {
+        max-width: 240px;
+        font-size: 10px;
+    }
+
+    .library-layout .logo-box {
+        width: 48px;
+        height: 48px;
+        padding: 3px;
+    }
+
+    .menu-toggle,
+    .sidebar-close {
+        display: inline-flex;
+    }
+
+    .library-sidebar {
+        width: min(290px, 85vw);
+        box-shadow: -10px 0 35px #122b4625;
+    }
+
+    .library-welcome,
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-entry {
+        margin-top: 0;
+        min-height: 230px;
+    }
+
+    .announcement-panel {
+        min-height: 280px;
+        padding: 24px;
+    }
+
+    .library-layout main {
+        margin-top: 24px;
+    }
+
+    .announcements-section {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header .brand p {
+        max-width: 175px;
+        font-size: 9px;
+    }
+
+    .entry-description {
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   الطباعة
+======================================== */
+
+@media print {
+    body.library-layout {
+        padding-right: 0;
+        background: white;
+    }
+
+    .library-sidebar,
+    .menu-toggle,
+    .sidebar-backdrop,
+    body > footer {
+        display: none !important;
+    }
+}

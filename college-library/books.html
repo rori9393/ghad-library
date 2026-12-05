@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مكتبة الغد | الإعلانات ومقتنيات المكتبة</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="layout.css">
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+        defer
+    ></script>
+
+    <script src="script.js" defer></script>
+    <script src="layout.js" defer></script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body.library-layout main.books-main {
+            width: 100%; max-width: none; margin: 0; padding: 0;
+        }
+        .library-banner {
+            margin: 0; padding: 0; overflow: hidden;
+            background: linear-gradient(120deg, #193f70, #245a74 65%, #355e45);
+            color: #fff;
+        }
+        .library-banner-image {
+            display: block; width: 100%; min-width: 0; max-height: 380px;
+            object-fit: contain; background: transparent; border-radius: 16px;
+        }
+        .library-banner-content {
+            max-width: 1240px; margin: auto;
+            padding: clamp(28px, 5vw, 70px) 24px;
+            display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            grid-template-areas: "copy image" "actions image";
+            align-items: center; column-gap: 40px; row-gap: 0;
+        }
+        .library-banner-copy { min-width: 0; grid-area: copy; align-self: end; }
+        .library-banner-image { grid-area: image; }
+        .library-banner-actions { grid-area: actions; align-self: start; }
+        .library-banner-content:has(.library-banner-image[hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "actions"; }
+        @media (max-width: 760px) {
+            .library-banner-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "actions" "image"; gap: 26px; }
+            .library-banner-content .library-banner-actions { margin-top: 0; }
+            .library-banner-actions a { flex: 1; }
+            .library-banner-image { max-height: 320px; }
+        }
+        .library-banner-label {
+            display: inline-block; padding: 6px 16px;
+            border: 1px solid #ffffff70; border-radius: 30px;
+            font-size: 14px;
+        }
+        .library-banner h1 {
+            margin: 22px 0 14px; color: white;
+            font-size: clamp(26px, 4vw, 52px); line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+        .library-banner p {
+            margin: 18px 0; color: #f0f6fa;
+            font-size: clamp(16px, 2vw, 21px); line-height: 1.9;
+        }
+        .library-banner-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+        .library-banner-actions a {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 12px 23px; border-radius: 10px;
+            border: 1px solid #fff; color: #193f70;
+            background: white; text-decoration: none; font-weight: bold;
+        }
+        .library-banner-actions a:focus-visible { outline: 3px solid #b7e298; outline-offset: 4px; }
+        .library-collections { max-width: 1240px; margin: 0 auto; padding: 32px 24px 60px; }
+        .library-collections .book-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        #collection-sections { scroll-margin-top: 24px; }
+        @media (max-width: 600px) {
+            .library-banner-content { padding: 28px 18px; }
+            .library-banner-actions a { flex: 1 1 150px; font-size: 14px; }
+            .library-collections { padding: 24px 16px 40px; }
+            .library-collections .book-stats { grid-template-columns: 1fr; }
+            .library-collections .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="home.html" class="brand">
+                <div class="logo-box">
+                    <img
+                        class="college-logo"
+                        src="./img/logo.png"
+                        alt="شعار كلية الغد"
+                    >
+
+                    <span class="logo-fallback" hidden></span>
+                </div>
+
+                <div>
+                    <p>
+                        كلية الغد للعلوم الطبية التطبيقية - فرع جدة
+                    </p>
+                </div>
+            </a>
+
+
+        </div>
+    </header>
+
+    <main class="books-main">
+        <section class="library-banner" aria-label="إعلانات المكتبة">
+            <div class="library-banner-content">
+                <div class="library-banner-copy">
+                <span class="library-banner-label">إعلانات المكتبة</span>
+                <h1 id="announcement-title" hidden></h1>
+                <p id="announcement-body" aria-live="polite">جارٍ تحميل الإعلان…</p>
+                </div>
+                <img id="announcement-image" class="library-banner-image" alt="" hidden>
+                <div class="library-banner-actions">
+                    <a href="#collection-sections">تصفّح مقتنيات المكتبة ↓</a>
+                </div>
+            </div>
+        </section>
+        <div class="library-collections">
+
+        <!-- إحصائيات مقتنيات المكتبة -->
+        <section
+            class="book-stats"
+            aria-label="إحصائيات مقتنيات المكتبة"
+        >
+            <div class="stat-card">
+                <span>عناوين الكتب</span>
+                <strong id="titles-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>إجمالي النسخ</span>
+                <strong id="copies-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>التصنيفات</span>
+                <strong id="categories-count">6</strong>
+            </div>
+        </section>
+
+        <!-- أقسام المقتنيات -->
+        <section
+            id="collection-sections"
+            class="category-section"
+            aria-labelledby="categories-title"
+        >
+            <div class="section-heading">
+                <div>
+                    <h2 id="categories-title">
+                        أقسام مقتنيات المكتبة
+                    </h2>
+                </div>
+
+                <span class="muted">
+                    اختر القسم لعرض كتبه
+                </span>
+            </div>
+
+            <div id="category-grid" class="category-grid">
+                <button
+                    class="category-card"
+                    type="button"
+                    data-category="التمريض"
+                >
+                    <span class="category-icon" aria-hidden="true">
+                        ✚
+                    </span>
+                    <strong>التمريض</strong>
+                    <small>عرض كتب التمريض</small>
+                </button>
+
+                <button
+                    class="category-card"
+                    type="button"
+                    data-category="الطوارئ"
+                >
+                    <span class="category-icon" aria-hidden="true">
+                        ＋
+                    </span>
+                    <strong>الطوارئ</strong>
+                    <small>عرض كتب الطوارئ</small>
+                </button>
+
+                <button
+                    class="category-card"
+                    type="button"
+                    data-category="التحضيري"
+                >
+                    <span class="category-icon" aria-hidden="true">
+                        ⌁
+                    </span>
+                    <strong>التحضيري</strong>
+                    <small>عرض كتب السنة التحضيرية</small>
+                </button>
+
+                <button
+                    class="category-card"
+                    type="button"
+                    data-category="اللغة الإنجليزية"
+                >
+                    <span class="category-icon" aria-hidden="true">
+                        A
+                    </span>
+                    <strong>اللغة الإنجليزية</strong>
+                    <small>عرض كتب اللغة الإنجليزية</small>
+                </button>
+
+                <button
+                    class="category-card"
+                    type="button"
+                    data-category="التدريب الميداني"
+                >
+                    <span class="category-icon" aria-hidden="true">
+                        ▤
+                    </span>
+                    <strong>التدريب الميداني</strong>
+                    <small>عرض كتب التدريب</small>
+                </button>
+
+                <button
+                    class="category-card"
+                    type="button"
+                    data-category="مشاريع التخرج"
+                >
+                    <span class="category-icon" aria-hidden="true">
+                        ☆
+                    </span>
+                    <strong>مشاريع التخرج</strong>
+                    <small>عرض مشاريع التخرج</small>
+                </button>
+            </div>
+        </section>
+
+        <!-- الكتب داخل القسم المختار -->
+        <section
+            id="category-books-section"
+            class="category-books-section"
+            hidden
+        >
+            <div class="gallery-heading">
+                <div>
+                    <button
+                        type="button"
+                        id="back-to-categories"
+                        class="back-button"
+                    >
+                        → العودة إلى الأقسام
+                    </button>
+
+                    <h2 id="selected-category-title">
+                        كتب القسم
+                    </h2>
+                </div>
+
+                <span id="books-result-count" class="badge">
+                    0 كتاب
+                </span>
+            </div>
+
+            <section class="panel books-toolbar">
+                <div>
+                    <label for="book-search">
+                        البحث داخل القسم:
+                    </label>
+
+                    <input
+                        type="search"
+                        id="book-search"
+                        placeholder="اكتب اسم الكتاب..."
+                        autocomplete="off"
+                    >
+                </div>
+            </section>
+
+            <p class="muted">
+                تظهر أعداد النسخ المتاحة والإجمالية والنسخ المستعارة
+                وقيد القراءة لكل كتاب.
+            </p>
+
+            <section
+                id="books-grid"
+                class="books-grid"
+                aria-label="كتب القسم"
+                aria-live="polite"
+            ></section>
+
+            <div
+                id="no-books"
+                class="panel empty-state"
+                hidden
+            >
+                <div class="empty-icon">🔍</div>
+
+                <h3>
+                    لا توجد كتب في هذا القسم تطابق البحث
+                </h3>
+
+                <p class="muted">
+                    جرّب كلمة أخرى.
+                </p>
+            </div>
+        </section>
+        </div>
+    </main>
+</body>
+</html>
